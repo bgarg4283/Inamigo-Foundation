@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>InAmigos Foundation – Uniting Minds for a Change</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="/CSS/Style.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        forest: { DEFAULT:'#2D6A4F', light:'#52B788', pale:'#D8F3DC' },
+        amber:  { DEFAULT:'#E07B39', light:'#F4A261', pale:'#FFF0E6' },
+        ink:    { DEFAULT:'#1B2A1E', mid:'#3D5143', soft:'#6B7F70' },
+        canvas: { DEFAULT:'#FAFAF7', warm:'#F4F1E8' },
+      },
+      fontFamily: {
+        display:['"Playfair Display"','Georgia','serif'],
+        body:['"DM Sans"','system-ui','sans-serif'],
+      }
+    }
+  }
+}
+</script>
+
+</head>
+<body class="antialiased">
+
+<!-- ═══════  NAVBAR  ═══════ -->
+<nav id="navbar" class="on-dark">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <button onclick="navigate('home')" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 rounded-full bg-forest flex items-center justify-center flex-shrink-0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C6.5 2 3 7 3 12c0 3.5 2 6.5 5 8l1-3c-1.5-1-2.5-2.8-2.5-5 0-3 2-5.5 5.5-5.5S17.5 9 17.5 12c0 2.2-1 4-2.5 5l1 3c3-1.5 5-4.5 5-8 0-5-3.5-10-9-10z" fill="#52B788"/>
+          <circle cx="12" cy="14" r="2.5" fill="#fff"/>
+        </svg>
+      </div>
+      <span id="logo-name" class="font-display font-bold text-lg transition-colors duration-300">InAmigos<span class="text-amber-light"> Foundation</span></span>
+    </button>
+
+    <div class="hidden md:flex items-center gap-6 text-sm font-medium" id="nav-links-desk">
+      <button onclick="navigate('home')"    class="nav-link" data-page="home">Home</button>
+      <button onclick="navigate('about')"   class="nav-link" data-page="about">About</button>
+      <button onclick="navigate('causes')"  class="nav-link" data-page="causes">Causes</button>
+      <button onclick="navigate('gallery')" class="nav-link" data-page="gallery">Gallery</button>
+      <button onclick="navigate('contact')" class="nav-link" data-page="contact">Contact</button>
+      <button onclick="navigate('contact')" class="btn-primary text-sm py-2.5 px-5">Donate Now</button>
+    </div>
+
+    <button id="mob-toggle" class="md:hidden" aria-label="Menu" style="color:inherit">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mob-menu" class="hidden md:hidden bg-canvas border-t border-forest/10 px-6 py-5 space-y-3 text-ink font-medium text-sm">
+    <button onclick="navigate('home');closeMob()"    class="block w-full text-left py-1 nav-link" data-page="home">Home</button>
+    <button onclick="navigate('about');closeMob()"   class="block w-full text-left py-1 nav-link" data-page="about">About</button>
+    <button onclick="navigate('causes');closeMob()"  class="block w-full text-left py-1 nav-link" data-page="causes">Causes</button>
+    <button onclick="navigate('gallery');closeMob()" class="block w-full text-left py-1 nav-link" data-page="gallery">Gallery</button>
+    <button onclick="navigate('contact');closeMob()" class="block w-full text-left py-1 nav-link" data-page="contact">Contact</button>
+    <button onclick="navigate('contact');closeMob()" class="btn-primary block text-center mt-2 w-full">Donate Now</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero-bg leaf-pattern min-h-screen flex flex-col justify-center relative overflow-hidden">
+    <div class="absolute top-24 right-16 w-28 h-28 opacity-20 float-leaf pointer-events-none">
+      <svg viewBox="0 0 80 80"><ellipse cx="40" cy="40" rx="18" ry="32" fill="#52B788" transform="rotate(-30 40 40)"/></svg>
+    </div>
+    <div class="absolute bottom-48 left-10 w-20 h-20 opacity-15 float-leaf-2 pointer-events-none">
+      <svg viewBox="0 0 80 80"><ellipse cx="40" cy="40" rx="16" ry="28" fill="#52B788" transform="rotate(20 40 40)"/></svg>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 pt-28 pb-10 grid md:grid-cols-2 gap-14 items-center">
+      <div id="hero-text">
+        <div class="badge mb-6 inline-block">Bilaspur, Chhattisgarh · Est. 2020</div>
+        <h1 class="font-display text-5xl md:text-6xl font-bold text-canvas leading-tight mb-5">
+          Uniting Minds<br/><span class="text-amber-light">for a Change</span>
+        </h1>
+        <p class="text-canvas/75 text-lg leading-relaxed mb-8 max-w-md font-light">
+          InAmigos Foundation empowers communities across India through education, nutrition, women's rights, animal welfare, and environmental action — driven by 200+ dedicated volunteers.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <button onclick="navigate('contact')" class="btn-primary">Make a Donation</button>
+          <button onclick="navigate('contact')" class="btn-ghost">Become a Volunteer</button>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-2">
+          <span class="bg-canvas/10 text-canvas/70 text-xs px-3 py-1.5 rounded-full border border-canvas/20">Section 8 NGO</span>
+          <span class="bg-canvas/10 text-canvas/70 text-xs px-3 py-1.5 rounded-full border border-canvas/20">80G &amp; 12A Certified</span>
+          <span class="bg-canvas/10 text-canvas/70 text-xs px-3 py-1.5 rounded-full border border-canvas/20">ISO 9001:2015</span>
+          <span class="bg-canvas/10 text-canvas/70 text-xs px-3 py-1.5 rounded-full border border-canvas/20">NITI Aayog</span>
+          <span class="bg-canvas/10 text-canvas/70 text-xs px-3 py-1.5 rounded-full border border-canvas/20">CSR-1</span>
+        </div>
+      </div>
+      <div id="hero-stats" class="grid grid-cols-2 gap-4">
+        <div class="bg-canvas/10 backdrop-blur-sm border border-canvas/15 rounded-2xl p-6 text-canvas">
+          <div class="stat-number text-4xl font-bold text-amber-light">50K+</div>
+          <div class="text-sm font-light mt-1 text-canvas/70">Meals &amp; essentials distributed</div>
+        </div>
+        <div class="bg-canvas/10 backdrop-blur-sm border border-canvas/15 rounded-2xl p-6 text-canvas">
+          <div class="stat-number text-4xl font-bold text-forest-light">30K+</div>
+          <div class="text-sm font-light mt-1 text-canvas/70">Interns trained in 4 years</div>
+        </div>
+        <div class="bg-canvas/10 backdrop-blur-sm border border-canvas/15 rounded-2xl p-6 text-canvas">
+          <div class="stat-number text-4xl font-bold text-amber-light">20K+</div>
+          <div class="text-sm font-light mt-1 text-canvas/70">Saplings planted for Prakriti</div>
+        </div>
+        <div class="bg-canvas/10 backdrop-blur-sm border border-canvas/15 rounded-2xl p-6 text-canvas">
+          <div class="stat-number text-4xl font-bold text-forest-light">28</div>
+          <div class="text-sm font-light mt-1 text-canvas/70">States of India reached</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo strips -->
+    <div class="pb-6 pt-2">
+      <div class="photo-strip">
+        <div class="strip-track strip-track-row1">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051466.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1469571486292-b53601010b89?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908498.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738238755.JPG" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738238725.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908483.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1517022812141-23620dba5c23?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738054473.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1593113616828-6f22bca04804?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051466.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1469571486292-b53601010b89?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908498.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738238755.JPG" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738238725.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908483.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1517022812141-23620dba5c23?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738054473.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1593113616828-6f22bca04804?w=400&q=70';this.onerror=null">
+        </div>
+      </div>
+    </div>
+    <div class="pb-8">
+      <div class="photo-strip">
+        <div class="strip-track strip-track-row2">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051438.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051382.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738299164.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1560252829-804f1aedf1be?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908403.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908391.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738054458.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1469571486292-b53601010b89?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051438.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051382.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738299164.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1560252829-804f1aedf1be?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908403.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908391.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=70';this.onerror=null">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738054458.jpg" class="strip-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1469571486292-b53601010b89?w=400&q=70';this.onerror=null">
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 right-0" aria-hidden="true">
+      <svg viewBox="0 0 1440 54" fill="none" preserveAspectRatio="none" class="w-full">
+        <path d="M0 54 L0 28 Q360 0 720 28 Q1080 54 1440 28 L1440 54 Z" fill="#FAFAF7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- HOME: Quick intro -->
+  <section class="py-20 bg-canvas">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center">
+      <div class="reveal relative">
+        <div class="rounded-2xl overflow-hidden shadow-xl">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg" alt="Volunteers" class="w-full h-72 object-cover gallery-img" onerror="this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&q=80';this.onerror=null"/>
+        </div>
+        <div class="absolute -bottom-6 -right-6 bg-forest text-canvas rounded-xl px-6 py-4 shadow-lg">
+          <div class="stat-number text-2xl font-bold text-amber-light">200+</div>
+          <div class="text-xs text-canvas/70 font-light mt-0.5">Active Volunteers</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="text-forest font-semibold text-sm tracking-widest uppercase mb-3">Who We Are</p>
+        <h2 class="font-display text-4xl font-bold text-ink leading-tight mb-5">Founded in 2020. Driven by Compassion.</h2>
+        <p class="text-ink-soft leading-relaxed mb-5">InAmigos Foundation was founded on <strong class="text-ink">September 23, 2020</strong> by <strong class="text-ink">Mr. Govind Shukla</strong>. Based in Bilaspur, Chhattisgarh, we operate across India addressing poverty, education gaps, environmental degradation, and gender inequality.</p>
+        <p class="text-ink-soft leading-relaxed mb-7">We are a Section 8 registered NGO with 80G &amp; 12A certifications, ISO 9001:2015 certified, and registered with NITI Aayog — ensuring every rupee is accounted for.</p>
+        <button onclick="navigate('about')" class="btn-secondary">Read Our Full Story →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME: Featured causes -->
+  <section class="py-20 bg-canvas-warm">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12 reveal">
+        <p class="text-forest font-semibold text-sm tracking-widest uppercase mb-3">Our Work</p>
+        <h2 class="font-display text-4xl font-bold text-ink">Six Projects. One Purpose.</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="project-card reveal bg-canvas rounded-2xl p-7 border border-forest/10 shadow-sm">
+          <div class="card-icon w-14 h-14 rounded-xl bg-forest-pale flex items-center justify-center mb-5 text-2xl">🍱</div>
+          <h3 class="font-display text-xl font-semibold text-ink mb-2">Project SEVA</h3>
+          <p class="text-ink-soft text-sm leading-relaxed">Over <strong class="text-ink">50,000+ meals and essentials</strong> distributed to underprivileged families across India.</p>
+        </div>
+        <div class="project-card reveal bg-canvas rounded-2xl p-7 border border-forest/10 shadow-sm">
+          <div class="card-icon w-14 h-14 rounded-xl bg-forest-pale flex items-center justify-center mb-5 text-2xl">📚</div>
+          <h3 class="font-display text-xl font-semibold text-ink mb-2">Project Bachpanshala</h3>
+          <p class="text-ink-soft text-sm leading-relaxed">Digital literacy, life skills, and school education support for <strong class="text-ink">underprivileged children</strong>.</p>
+        </div>
+        <div class="project-card reveal bg-canvas rounded-2xl p-7 border border-forest/10 shadow-sm">
+          <div class="card-icon w-14 h-14 rounded-xl bg-forest-pale flex items-center justify-center mb-5 text-2xl">🌿</div>
+          <h3 class="font-display text-xl font-semibold text-ink mb-2">Project PRAKRITI</h3>
+          <p class="text-ink-soft text-sm leading-relaxed"><strong class="text-ink">20,000+ saplings planted</strong> and eco-friendly agriculture supported for a greener India.</p>
+        </div>
+      </div>
+      <div class="text-center mt-10 reveal">
+        <button onclick="navigate('causes')" class="btn-primary">Explore All Causes →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME: Impact numbers -->
+  <section class="py-20 bg-forest relative overflow-hidden">
+    <div class="absolute inset-0 leaf-pattern opacity-30 pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-12 reveal">
+        <p class="text-amber-light font-semibold text-sm tracking-widest uppercase mb-3">Impact</p>
+        <h2 class="font-display text-4xl font-bold text-canvas">Numbers That Matter</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal text-center bg-canvas/10 backdrop-blur-sm border border-canvas/15 rounded-2xl py-10 px-6">
+          <div class="stat-number text-5xl font-bold text-amber-light" data-target="50000">0</div>
+          <div class="text-canvas/60 text-sm mt-2 font-light">Meals &amp; essentials distributed</div>
+        </div>
+        <div class="reveal text-center bg-canvas/10 backdrop-blur-sm border border-canvas/15 rounded-2xl py-10 px-6">
+          <div class="stat-number text-5xl font-bold text-forest-light" data-target="30000">0</div>
+          <div class="text-canvas/60 text-sm mt-2 font-light">Interns trained in 4 years</div>
+        </div>
+        <div class="reveal text-center bg-canvas/10 backdrop-blur-sm border border-canvas/15 rounded-2xl py-10 px-6">
+          <div class="stat-number text-5xl font-bold text-amber-light" data-target="20000">0</div>
+          <div class="text-canvas/60 text-sm mt-2 font-light">Saplings planted via Prakriti</div>
+        </div>
+        <div class="reveal text-center bg-canvas/10 backdrop-blur-sm border border-canvas/15 rounded-2xl py-10 px-6">
+          <div class="stat-number text-5xl font-bold text-forest-light" data-target="28">0</div>
+          <div class="text-canvas/60 text-sm mt-2 font-light">States of India covered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME: CTA -->
+  <section class="py-24 bg-canvas relative overflow-hidden">
+    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+      <div class="w-96 h-96 rounded-full border-2 border-forest/10 pulse-ring"></div>
+    </div>
+    <div class="max-w-3xl mx-auto px-6 text-center relative z-10 reveal">
+      <p class="text-forest font-semibold text-sm tracking-widest uppercase mb-4">Join the Movement</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-ink leading-tight mb-6">Every Contribution<br/>Creates a Ripple.</h2>
+      <p class="text-ink-soft text-lg leading-relaxed mb-10 max-w-xl mx-auto">Whether you donate ₹100 or ₹10,000, volunteer a weekend, or bring your company's CSR budget — your action directly reaches communities that need it most.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="navigate('contact')" class="btn-primary text-base py-4 px-8">Donate Now — Tax Exempt</button>
+        <button onclick="navigate('contact')" class="btn-secondary text-base py-4 px-8">Volunteer With Us</button>
+      </div>
+      <p class="mt-6 text-ink-soft text-sm">80G tax deduction eligible · 100% transparent operations</p>
+    </div>
+  </section>
+
+  <!-- FOOTER (shared via JS inject) -->
+  <div id="footer-home"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: ABOUT
+═══════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero leaf-pattern">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="text-forest-light font-semibold text-sm tracking-widest uppercase mb-3">Who We Are</p>
+      <h1 class="font-display text-5xl font-bold text-canvas mb-4">About Us</h1>
+      <p class="text-canvas/70 text-lg max-w-xl mx-auto">Driven by compassion. Built on transparency. United for change.</p>
+    </div>
+  </div>
+
+  <section class="py-20 bg-canvas">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-start">
+      <div class="reveal">
+        <p class="text-forest font-semibold text-sm tracking-widest uppercase mb-3">Our Story</p>
+        <h2 class="font-display text-3xl font-bold text-ink mb-5">Founded September 23, 2020</h2>
+        <p class="text-ink-soft leading-relaxed mb-5">InAmigos Foundation was established by <strong class="text-ink">Mr. Govind Shukla (Founder &amp; CEO)</strong> with a conviction that driven individuals, united under one mission, can create lasting positive change. Based in Bilaspur, Chhattisgarh, we now operate across India.</p>
+        <p class="text-ink-soft leading-relaxed mb-5">In a world that often feels divided, InAmigos stands as a beacon of unity — addressing poverty-linked education gaps, environmental degradation, gender inequality, and animal welfare through structured, transparent, community-led programmes.</p>
+        <p class="text-ink-soft leading-relaxed mb-8">Our social media platforms actively showcase our impact, keeping supporters informed and engaged. At InAmigos Foundation, we believe in the power of collective action. Every contribution is directed towards essential causes such as food distribution, education, women empowerment, animal welfare, and environmental sustainability across India.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge">Section 8 NGO</span>
+          <span class="badge">80G &amp; 12A</span>
+          <span class="badge">CSR-1</span>
+          <span class="badge">NITI Aayog</span>
+          <span class="badge">ISO 9001:2015</span>
+        </div>
+      </div>
+      <div class="reveal space-y-5">
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908498.jpg" alt="InAmigos team" class="w-full h-56 object-cover gallery-img" onerror="this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&q=80';this.onerror=null"/>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-xl overflow-hidden shadow">
+            <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738238725.jpg" alt="InAmigos activity" class="w-full h-36 object-cover gallery-img" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=70';this.onerror=null"/>
+          </div>
+          <div class="rounded-xl overflow-hidden shadow">
+            <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg" alt="InAmigos activity" class="w-full h-36 object-cover gallery-img" onerror="this.src='https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=70';this.onerror=null"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="py-16 bg-canvas-warm">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12 reveal">
+        <p class="text-forest font-semibold text-sm tracking-widest uppercase mb-3">Certifications</p>
+        <h2 class="font-display text-3xl font-bold text-ink">Recognised &amp; Trusted</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="reveal bg-canvas rounded-xl p-6 border border-forest/10 shadow-sm flex gap-4 items-start">
+          <div class="w-11 h-11 rounded-lg bg-forest-pale flex items-center justify-center flex-shrink-0 text-xl">🏛️</div>
+          <div><h4 class="font-semibold text-ink mb-1">Section 8 Registered</h4><p class="text-ink-soft text-sm">Licensed by the Central Government of India.</p></div>
+        </div>
+        <div class="reveal bg-canvas rounded-xl p-6 border border-forest/10 shadow-sm flex gap-4 items-start">
+          <div class="w-11 h-11 rounded-lg bg-forest-pale flex items-center justify-center flex-shrink-0 text-xl">📋</div>
+          <div><h4 class="font-semibold text-ink mb-1">80G &amp; 12A Certified</h4><p class="text-ink-soft text-sm">Ensuring transparency, accountability &amp; tax exemptions for donors.</p></div>
+        </div>
+        <div class="reveal bg-canvas rounded-xl p-6 border border-forest/10 shadow-sm flex gap-4 items-start">
+          <div class="w-11 h-11 rounded-lg bg-forest-pale flex items-center justify-center flex-shrink-0 text-xl">🤝</div>
+          <div><h4 class="font-semibold text-ink mb-1">CSR-1 Registered</h4><p class="text-ink-soft text-sm">Eligible for corporate CSR partnerships.</p></div>
+        </div>
+        <div class="reveal bg-canvas rounded-xl p-6 border border-forest/10 shadow-sm flex gap-4 items-start">
+          <div class="w-11 h-11 rounded-lg bg-forest-pale flex items-center justify-center flex-shrink-0 text-xl">🇮🇳</div>
+          <div><h4 class="font-semibold text-ink mb-1">NITI Aayog Registered</h4><p class="text-ink-soft text-sm">Aligning our work with national development goals.</p></div>
+        </div>
+        <div class="reveal bg-canvas rounded-xl p-6 border border-forest/10 shadow-sm flex gap-4 items-start">
+          <div class="w-11 h-11 rounded-lg bg-forest-pale flex items-center justify-center flex-shrink-0 text-xl">✅</div>
+          <div><h4 class="font-semibold text-ink mb-1">IAF ISO 9001:2015</h4><p class="text-ink-soft text-sm">Committed to high-quality standards in operations.</p></div>
+        </div>
+        <div class="reveal bg-canvas rounded-xl p-6 border border-forest/10 shadow-sm flex gap-4 items-start">
+          <div class="w-11 h-11 rounded-lg bg-amber-pale flex items-center justify-center flex-shrink-0 text-xl">📊</div>
+          <div><h4 class="font-semibold text-ink mb-1">NGO Darpan</h4><p class="text-ink-soft text-sm">Registered on the Government NGO Darpan portal.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="py-16 bg-amber-pale border-y border-amber/20">
+    <div class="max-w-3xl mx-auto px-6 text-center reveal">
+      <svg class="w-10 h-10 mx-auto mb-5 opacity-40 text-amber" viewBox="0 0 40 40" fill="currentColor"><path d="M7 10h7v10H7zm19 0h7v10h-7zM7 24h7c0 4-2 7-7 8v-3c3-1 4-3 4-5H7zm19 0h7c0 4-2 7-7 8v-3c3-1 4-3 4-5h-4z"/></svg>
+      <blockquote class="font-display text-2xl md:text-3xl font-semibold text-ink leading-relaxed mb-6">"My vision is to unite driven individuals to create lasting, positive change in society — building a more inclusive and brighter future for everyone."</blockquote>
+      <cite class="text-ink-soft text-sm not-italic">— <strong class="text-ink">Mr. Govind Shukla</strong>, Founder &amp; CEO</cite>
+    </div>
+  </section>
+
+  <div id="footer-about"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: CAUSES
+═══════════════════════════════════════════════════ -->
+<div id="page-causes" class="page">
+  <div class="page-hero leaf-pattern">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="text-forest-light font-semibold text-sm tracking-widest uppercase mb-3">What We Do</p>
+      <h1 class="font-display text-5xl font-bold text-canvas mb-4">Our Causes</h1>
+      <p class="text-canvas/70 text-lg max-w-xl mx-auto">Six focused projects tackling India's most pressing community challenges.</p>
+    </div>
+  </div>
+
+  <section class="py-20 bg-canvas">
+    <div class="max-w-6xl mx-auto px-6 space-y-16">
+
+      <!-- SEVA -->
+      <div class="reveal grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="w-16 h-16 rounded-2xl bg-forest-pale flex items-center justify-center text-3xl mb-5">🍱</div>
+          <span class="badge mb-4 inline-block">Project SEVA</span>
+          <h2 class="font-display text-3xl font-bold text-ink mb-4">Serving Humanity with Compassion</h2>
+          <p class="text-ink-soft leading-relaxed mb-4">Under Project SEVA, InAmigos volunteers distribute food and clothing to underprivileged communities across India. To date, over <strong class="text-ink">50,000+ meals and essential items</strong> have reached those who need it most.</p>
+          <p class="text-ink-soft leading-relaxed">Through blood donation camps and emergency relief drives, SEVA ensures no one is left behind. A single selfless act, multiplied by 200+ volunteers, becomes a movement.</p>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xl">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738238755.JPG" alt="Project SEVA" class="w-full h-72 object-cover gallery-img" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80';this.onerror=null"/>
+        </div>
+      </div>
+
+      <hr class="border-forest/10"/>
+
+      <!-- BACHPANSHALA -->
+      <div class="reveal grid md:grid-cols-2 gap-12 items-center">
+        <div class="md:order-2">
+          <div class="w-16 h-16 rounded-2xl bg-forest-pale flex items-center justify-center text-3xl mb-5">📚</div>
+          <span class="badge mb-4 inline-block">Project Bachpanshala</span>
+          <h2 class="font-display text-3xl font-bold text-ink mb-4">Nurturing Young Minds</h2>
+          <p class="text-ink-soft leading-relaxed mb-4">Bachpanshala bridges educational gaps for underprivileged children by providing <strong class="text-ink">basic digital literacy, life skills training</strong>, and school education support.</p>
+          <p class="text-ink-soft leading-relaxed">We believe every child deserves a chance at quality education. Our volunteers conduct classes, workshops, and skill sessions that give children the foundation to build bright futures.</p>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xl md:order-1">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908391.jpg" alt="Project Bachpanshala" class="w-full h-72 object-cover gallery-img" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80';this.onerror=null"/>
+        </div>
+      </div>
+
+      <hr class="border-forest/10"/>
+
+      <!-- JEEV -->
+      <div class="reveal grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="w-16 h-16 rounded-2xl bg-forest-pale flex items-center justify-center text-3xl mb-5">🐾</div>
+          <span class="badge mb-4 inline-block">Project JEEV</span>
+          <h2 class="font-display text-3xl font-bold text-ink mb-4">Empowering Lives, Spreading Compassion</h2>
+          <p class="text-ink-soft leading-relaxed mb-4">Project JEEV is dedicated to <strong class="text-ink">animal welfare</strong> — rescuing, protecting, and feeding <strong class="text-ink">50+ stray animals daily</strong> through a dedicated volunteer network.</p>
+          <p class="text-ink-soft leading-relaxed">From feeding drives to medical care, JEEV ensures voiceless animals are not forgotten in our pursuit of a compassionate society.</p>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xl">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051382.jpg" alt="Project JEEV" class="w-full h-72 object-cover gallery-img" onerror="this.src='https://images.unsplash.com/photo-1560252829-804f1aedf1be?w=600&q=80';this.onerror=null"/>
+        </div>
+      </div>
+
+      <hr class="border-forest/10"/>
+
+      <!-- UDAAN -->
+      <div class="reveal grid md:grid-cols-2 gap-12 items-center">
+        <div class="md:order-2">
+          <div class="w-16 h-16 rounded-2xl bg-amber-pale flex items-center justify-center text-3xl mb-5">👩‍💼</div>
+          <span class="text-amber font-semibold text-xs uppercase tracking-wider border border-amber/30 bg-amber-pale rounded-full px-4 py-1 mb-4 inline-block">Project UDAAN</span>
+          <h2 class="font-display text-3xl font-bold text-ink mb-4">Soaring Towards a Brighter Future</h2>
+          <p class="text-ink-soft leading-relaxed mb-4">UDAAN empowers women by collaborating with <strong class="text-ink">self-help groups in rural areas</strong>, promoting financial independence, skill development, and menstrual hygiene awareness.</p>
+          <p class="text-ink-soft leading-relaxed">Women are the foundation of every family. By equipping them with tools and knowledge, we create a ripple effect that transforms entire communities.</p>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xl md:order-1">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908403.jpg" alt="Project UDAAN" class="w-full h-72 object-cover gallery-img" onerror="this.src='https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80';this.onerror=null"/>
+        </div>
+      </div>
+
+      <hr class="border-forest/10"/>
+
+      <!-- PRAKRITI -->
+      <div class="reveal grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="w-16 h-16 rounded-2xl bg-forest-pale flex items-center justify-center text-3xl mb-5">🌿</div>
+          <span class="badge mb-4 inline-block">Project PRAKRITI</span>
+          <h2 class="font-display text-3xl font-bold text-ink mb-4">Plant for a Better Tomorrow</h2>
+          <p class="text-ink-soft leading-relaxed mb-4">Prakriti advocates for sustainability through <strong class="text-ink">20,000+ saplings planted</strong>, eco-friendly farming support, and clean energy initiatives.</p>
+          <p class="text-ink-soft leading-relaxed">Our goal: make at least <strong class="text-ink">80% of Indian villages and urban areas environmentally sustainable by 2028</strong> through grassroots action and community mobilisation.</p>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xl">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738299164.jpg" alt="Project PRAKRITI" class="w-full h-72 object-cover gallery-img" onerror="this.src='https://images.unsplash.com/photo-1517022812141-23620dba5c23?w=600&q=80';this.onerror=null"/>
+        </div>
+      </div>
+
+      <hr class="border-forest/10"/>
+
+      <!-- VIKAS -->
+      <div class="reveal grid md:grid-cols-2 gap-12 items-center">
+        <div class="md:order-2">
+          <div class="w-16 h-16 rounded-2xl bg-amber-pale flex items-center justify-center text-3xl mb-5">🚀</div>
+          <span class="text-amber font-semibold text-xs uppercase tracking-wider border border-amber/30 bg-amber-pale rounded-full px-4 py-1 mb-4 inline-block">Project VIKAS</span>
+          <h2 class="font-display text-3xl font-bold text-ink mb-4">Building Futures Through Skills</h2>
+          <p class="text-ink-soft leading-relaxed mb-4">VIKAS facilitates employment through <strong class="text-ink">internships in 10+ fields</strong>. In four years, over <strong class="text-ink">30,000+ interns</strong> have been trained in data operations, finance, research, content writing, digital marketing, social work, and more.</p>
+          <p class="text-ink-soft leading-relaxed">We bridge the gap between youth potential and career readiness, creating a skilled workforce that drives India's development.</p>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xl md:order-1">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908483.jpg" alt="Project VIKAS" class="w-full h-72 object-cover gallery-img" onerror="this.src='https://images.unsplash.com/photo-1593113616828-6f22bca04804?w=600&q=80';this.onerror=null"/>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-forest">
+    <div class="max-w-3xl mx-auto px-6 text-center reveal">
+      <h2 class="font-display text-3xl font-bold text-canvas mb-4">Support a Cause That Moves You</h2>
+      <p class="text-canvas/70 mb-8">Every donation, big or small, directly funds these six life-changing projects.</p>
+      <button onclick="navigate('contact')" class="btn-primary">Donate Now — 80G Exempt</button>
+    </div>
+  </section>
+
+  <div id="footer-causes"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: GALLERY
+═══════════════════════════════════════════════════ -->
+<div id="page-gallery" class="page">
+  <div class="page-hero leaf-pattern">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="text-forest-light font-semibold text-sm tracking-widest uppercase mb-3">In the Field</p>
+      <h1 class="font-display text-5xl font-bold text-canvas mb-4">Gallery</h1>
+      <p class="text-canvas/70 text-lg max-w-xl mx-auto">Moments of impact — captured by our volunteers on the ground.</p>
+    </div>
+  </div>
+
+  <section class="py-20 bg-canvas">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Filter tabs -->
+      <div class="flex flex-wrap gap-3 justify-center mb-12 reveal">
+        <button onclick="filterGallery('all')"      class="gallery-filter active-filter px-5 py-2 rounded-full border border-forest text-forest text-sm font-semibold transition-all hover:bg-forest hover:text-white" data-filter="all">All Photos</button>
+        <button onclick="filterGallery('seva')"     class="gallery-filter px-5 py-2 rounded-full border border-gray-300 text-ink-soft text-sm font-semibold transition-all hover:bg-forest hover:text-white hover:border-forest" data-filter="seva">SEVA</button>
+        <button onclick="filterGallery('prakriti')" class="gallery-filter px-5 py-2 rounded-full border border-gray-300 text-ink-soft text-sm font-semibold transition-all hover:bg-forest hover:text-white hover:border-forest" data-filter="prakriti">PRAKRITI</button>
+        <button onclick="filterGallery('events')"   class="gallery-filter px-5 py-2 rounded-full border border-gray-300 text-ink-soft text-sm font-semibold transition-all hover:bg-forest hover:text-white hover:border-forest" data-filter="events">Events</button>
+        <button onclick="filterGallery('jeev')"     class="gallery-filter px-5 py-2 rounded-full border border-gray-300 text-ink-soft text-sm font-semibold transition-all hover:bg-forest hover:text-white hover:border-forest" data-filter="jeev">JEEV</button>
+      </div>
+
+      <!-- Grid -->
+      <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 reveal">
+        <div class="gallery-thumb col-span-2 row-span-2 h-64 md:h-72" data-cat="seva" onclick="openLightbox(0)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos SEVA" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-32" data-cat="seva" onclick="openLightbox(1)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051466.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1469571486292-b53601010b89?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-32" data-cat="prakriti" onclick="openLightbox(2)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1517022812141-23620dba5c23?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-32" data-cat="seva" onclick="openLightbox(3)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051438.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-32" data-cat="prakriti" onclick="openLightbox(4)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051382.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="events" onclick="openLightbox(5)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738299164.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="seva" onclick="openLightbox(6)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738238755.JPG" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="events" onclick="openLightbox(7)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738238744.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="jeev" onclick="openLightbox(8)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738238725.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="jeev" onclick="openLightbox(9)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738238698.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1560252829-804f1aedf1be?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="seva" onclick="openLightbox(10)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908498.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="events" onclick="openLightbox(11)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908483.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1593113616828-6f22bca04804?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="prakriti" onclick="openLightbox(12)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908403.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1517022812141-23620dba5c23?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="seva" onclick="openLightbox(13)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1690908391.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="events" onclick="openLightbox(14)">
+          <img src="https://inamigosfoundation.org.in/public/storage/gallery/1738054473.jpg" class="w-full h-full object-cover gallery-img" alt="InAmigos" onerror="this.src='https://images.unsplash.com/photo-1469571486292-b53601010b89?w=400&q=70';this.onerror=null"/>
+        </div>
+        <div class="gallery-thumb h-40" data-cat="events" onclick="openLightbox(15)">
+          <img src="https://inamigosfoundation.org.in/public/storage/events/1738238109.jpg" class="w-full h-full object-cover gallery-img" alt="World Water Day 2025" onerror="this.src='https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=70';this.onerror=null"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-gallery"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: CONTACT
+═══════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero leaf-pattern">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="text-forest-light font-semibold text-sm tracking-widest uppercase mb-3">Get In Touch</p>
+      <h1 class="font-display text-5xl font-bold text-canvas mb-4">Contact Us</h1>
+      <p class="text-canvas/70 text-lg max-w-xl mx-auto">Reach out to donate, volunteer, partner, or simply say hello.</p>
+    </div>
+  </div>
+
+  <section class="py-20 bg-canvas">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-14">
+
+      <!-- Contact Info -->
+      <div class="reveal">
+        <p class="text-forest font-semibold text-sm tracking-widest uppercase mb-3">Reach Us</p>
+        <h2 class="font-display text-3xl font-bold text-ink mb-7">Let's Make a Difference Together</h2>
+
+        <div class="space-y-6 mb-10">
+          <div class="flex gap-4 items-start">
+            <div class="w-11 h-11 rounded-xl bg-forest-pale flex items-center justify-center flex-shrink-0 text-lg">📍</div>
+            <div>
+              <h4 class="font-semibold text-ink mb-1">Address</h4>
+              <p class="text-ink-soft text-sm leading-relaxed">Ward No. 5, Gram Post, Sipat Ujwal Nagar,<br/>Bilaspur, Chhattisgarh — 495555</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-11 h-11 rounded-xl bg-forest-pale flex items-center justify-center flex-shrink-0 text-lg">📧</div>
+            <div>
+              <h4 class="font-semibold text-ink mb-1">Email</h4>
+              <a href="mailto:inamigosfoundation@gmail.com" class="text-forest text-sm hover:underline">inamigosfoundation@gmail.com</a><br/>
+              <a href="mailto:support@inamigosfoundation.org.in" class="text-forest text-sm hover:underline">support@inamigosfoundation.org.in</a>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-11 h-11 rounded-xl bg-forest-pale flex items-center justify-center flex-shrink-0 text-lg">📞</div>
+            <div>
+              <h4 class="font-semibold text-ink mb-1">Phone</h4>
+              <a href="tel:+916267309902" class="text-forest text-sm hover:underline">+91 626 730 9902</a>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-11 h-11 rounded-xl bg-forest-pale flex items-center justify-center flex-shrink-0 text-lg">🕐</div>
+            <div>
+              <h4 class="font-semibold text-ink mb-1">Availability</h4>
+              <p class="text-ink-soft text-sm">24 × 7, 365 days</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <h4 class="font-semibold text-ink mb-4">Follow Us</h4>
+        <div class="flex gap-3">
+          <a href="https://www.facebook.com/inamigos.inamigos" target="_blank" class="w-10 h-10 rounded-full bg-forest-pale text-forest hover:bg-forest hover:text-white transition-colors flex items-center justify-center">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/inamigos/" target="_blank" class="w-10 h-10 rounded-full bg-forest-pale text-forest hover:bg-forest hover:text-white transition-colors flex items-center justify-center">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://in.linkedin.com/company/inamigos-foundation" target="_blank" class="w-10 h-10 rounded-full bg-forest-pale text-forest hover:bg-forest hover:text-white transition-colors flex items-center justify-center">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+
+        <!-- Donation box -->
+        <div class="mt-10 bg-forest-pale border border-forest/20 rounded-2xl p-6">
+          <h4 class="font-display font-bold text-ink text-lg mb-2">Donate Directly</h4>
+          <p class="text-ink-soft text-sm mb-4">All donations are 80G tax exempt. 100% transparent allocation.</p>
+          <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn-primary">Donate via Razorpay →</a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="reveal">
+        <div class="bg-canvas-warm rounded-2xl p-8 border border-forest/10 shadow-sm">
+          <h3 class="font-display text-2xl font-bold text-ink mb-2">Send Us a Message</h3>
+          <p class="text-ink-soft text-sm mb-7">Fill the form and we'll get back to you within 24 hours.</p>
+          <div class="space-y-5">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-ink mb-1.5">First Name *</label>
+                <input type="text" id="f-fname" class="form-input" placeholder="Raj"/>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-ink mb-1.5">Last Name *</label>
+                <input type="text" id="f-lname" class="form-input" placeholder="Sharma"/>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-ink mb-1.5">Email Address *</label>
+              <input type="email" id="f-email" class="form-input" placeholder="raj@email.com"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-ink mb-1.5">Phone Number</label>
+              <input type="tel" id="f-phone" class="form-input" placeholder="+91 98765 43210"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-ink mb-1.5">I want to</label>
+              <select id="f-interest" class="form-input">
+                <option value="">Select an option</option>
+                <option>Donate to a project</option>
+                <option>Volunteer with InAmigos</option>
+                <option>Partner for CSR</option>
+                <option>Learn more about a cause</option>
+                <option>Media / Press inquiry</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-ink mb-1.5">Message *</label>
+              <textarea id="f-message" class="form-input" placeholder="Tell us how you'd like to get involved…"></textarea>
+            </div>
+            <button onclick="submitForm()" class="btn-primary w-full text-center block py-3.5">Send Message →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-contact"></div>
+</div>
+
+<!-- ═══════  LIGHTBOX  ═══════ -->
+<div id="lightbox">
+  <button id="lb-close" onclick="closeLightbox()">✕</button>
+  <button id="lb-prev" onclick="lbNav(-1)">‹</button>
+  <img id="lb-img" src="" alt="Gallery photo"/>
+  <button id="lb-next" onclick="lbNav(1)">›</button>
+</div>
+
+<!-- ═══════  TOAST  ═══════ -->
+<div id="toast">Message sent! We'll be in touch soon. 💚</div>
+
+<!-- ═══════  SHARED FOOTER TEMPLATE  ═══════ -->
+<template id="footer-tpl">
+<footer class="bg-ink text-canvas/70 py-14">
+  <div class="max-w-6xl mx-auto px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+    <div class="lg:col-span-2">
+      <div class="font-display text-xl font-bold text-canvas mb-3">InAmigos<span class="text-amber-light"> Foundation</span></div>
+      <p class="text-sm leading-relaxed text-canvas/55 max-w-xs mb-5">A registered Section 8 non-profit headquartered in Bilaspur, Chhattisgarh, working to build an inclusive and empowered India.</p>
+      <div class="flex gap-3">
+        <a href="https://www.facebook.com/inamigos.inamigos" target="_blank" class="w-9 h-9 rounded-full bg-canvas/10 hover:bg-forest transition-colors flex items-center justify-center"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.instagram.com/inamigos/" target="_blank" class="w-9 h-9 rounded-full bg-canvas/10 hover:bg-forest transition-colors flex items-center justify-center"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://in.linkedin.com/company/inamigos-foundation" target="_blank" class="w-9 h-9 rounded-full bg-canvas/10 hover:bg-forest transition-colors flex items-center justify-center"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-canvas text-sm font-semibold uppercase tracking-wider mb-4">Navigate</h4>
+      <ul class="space-y-2 text-sm">
+        <li><button onclick="navigate('home')"    class="hover:text-amber-light transition-colors text-left">Home</button></li>
+        <li><button onclick="navigate('about')"   class="hover:text-amber-light transition-colors text-left">About Us</button></li>
+        <li><button onclick="navigate('causes')"  class="hover:text-amber-light transition-colors text-left">Our Causes</button></li>
+        <li><button onclick="navigate('gallery')" class="hover:text-amber-light transition-colors text-left">Gallery</button></li>
+        <li><button onclick="navigate('contact')" class="hover:text-amber-light transition-colors text-left">Contact</button></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-canvas text-sm font-semibold uppercase tracking-wider mb-4">Contact</h4>
+      <address class="not-italic text-sm space-y-2 text-canvas/55 leading-relaxed">
+        <div>Ward No. 5, Gram Post, Sipat Ujwal Nagar,<br/>Bilaspur, Chhattisgarh — 495555</div>
+        <div><a href="mailto:inamigosfoundation@gmail.com" class="hover:text-amber-light transition-colors">inamigosfoundation@gmail.com</a></div>
+        <div><a href="tel:+916267309902" class="hover:text-amber-light transition-colors">+91 626 730 9902</a></div>
+      </address>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto px-6 pt-8 border-t border-canvas/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-canvas/40">
+    <span>© 2025 InAmigos Foundation. All Rights Reserved.</span>
+    <span>Section 8 · 80G &amp; 12A · CSR-1 · NITI Aayog · ISO 9001:2015</span>
+  </div>
+</footer>
+</template>
+
+<!-- ═══════  SCRIPTS  ═══════ -->
+<script>
+/* ─────────────────────────────────────────
+   ROUTER
+───────────────────────────────────────── */
+const DARK_HERO_PAGES = ['home'];
+let currentPage = 'home';
+
+function navigate(page) {
+  // Hide all
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target
+  document.getElementById('page-' + page).classList.add('active');
+  currentPage = page;
+  window.scrollTo({top:0, behavior:'instant'});
+
+  // Navbar style
+  const navbar = document.getElementById('navbar');
+  const logoName = document.getElementById('logo-name');
+  if (DARK_HERO_PAGES.includes(page)) {
+    navbar.classList.add('on-dark');
+    navbar.classList.remove('solid');
+    logoName.style.color = '#FAFAF7';
+    setNavLinksColor(false);
+  } else {
+    navbar.classList.remove('on-dark');
+    navbar.classList.add('solid');
+    logoName.style.color = '#1B2A1E';
+    setNavLinksColor(true);
+  }
+
+  // Active link
+  document.querySelectorAll('[data-page]').forEach(btn => {
+    btn.classList.toggle('nav-link-active', btn.dataset.page === page);
+  });
+
+  // Inject footer
+  const footerId = 'footer-' + page;
+  const el = document.getElementById(footerId);
+  if (el && !el.hasChildNodes()) {
+    el.innerHTML = document.getElementById('footer-tpl').innerHTML;
+  }
+
+  // Run reveals
+  setTimeout(runReveals, 100);
+  // Run counters if home
+  if (page === 'home') {
+    setTimeout(runCounters, 400);
+  }
+}
+
+function setNavLinksColor(dark) {
+  document.querySelectorAll('.nav-link:not(.nav-link-active)').forEach(a => {
+    a.style.color = dark ? 'rgba(27,42,30,0.75)' : 'rgba(250,250,247,0.82)';
+  });
+}
+
+/* ─────────────────────────────────────────
+   NAVBAR SCROLL (home only)
+───────────────────────────────────────── */
+const navbar = document.getElementById('navbar');
+const logoName = document.getElementById('logo-name');
+window.addEventListener('scroll', () => {
+  if (currentPage !== 'home') return;
+  if (window.scrollY > 60) {
+    navbar.classList.remove('on-dark');
+    navbar.classList.add('solid');
+    logoName.style.color = '#1B2A1E';
+    setNavLinksColor(true);
+  } else {
+    navbar.classList.add('on-dark');
+    navbar.classList.remove('solid');
+    logoName.style.color = '#FAFAF7';
+    setNavLinksColor(false);
+  }
+});
+
+/* ─────────────────────────────────────────
+   MOBILE MENU
+───────────────────────────────────────── */
+document.getElementById('mob-toggle').addEventListener('click', () => {
+  document.getElementById('mob-menu').classList.toggle('hidden');
+});
+function closeMob() { document.getElementById('mob-menu').classList.add('hidden'); }
+
+/* ─────────────────────────────────────────
+   SCROLL REVEALS (GSAP)
+───────────────────────────────────────── */
+function runReveals() {
+  if (typeof gsap === 'undefined') {
+    document.querySelectorAll('.reveal').forEach(el => { el.style.opacity=1; el.style.transform='none'; });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll('#page-' + currentPage + ' .reveal').forEach((el, i) => {
+    gsap.fromTo(el,
+      {opacity:0, y:32},
+      {opacity:1, y:0, duration:.8, ease:'power2.out', delay:(i%3)*.1,
+       scrollTrigger:{trigger:el, start:'top 90%', once:true}}
+    );
+  });
+  // Hero entrance for home
+  if (currentPage === 'home') {
+    gsap.fromTo('#hero-text', {opacity:0,x:-40},{opacity:1,x:0,duration:1.1,ease:'power3.out',delay:.2});
+    gsap.fromTo('#hero-stats',{opacity:0,x:40}, {opacity:1,x:0,duration:1.1,ease:'power3.out',delay:.4});
+  }
+}
+
+/* ─────────────────────────────────────────
+   COUNTERS
+───────────────────────────────────────── */
+function runCounters() {
+  if (typeof gsap === 'undefined') return;
+  document.querySelectorAll('[data-target]').forEach(el => {
+    if (el._counted) return;
+    el._counted = true;
+    const target = +el.dataset.target;
+    const isLarge = target >= 1000;
+    gsap.to({val:0},{
+      val:target, duration:1.8, ease:'power2.out',
+      onUpdate: function(){
+        const v = Math.round(this.targets()[0].val);
+        el.textContent = isLarge ? (v>=1000?Math.round(v/1000)+'K':v)+'+' : v;
+      }
+    });
+  });
+}
+
+/* ─────────────────────────────────────────
+   GALLERY FILTER
+───────────────────────────────────────── */
+function filterGallery(cat) {
+  document.querySelectorAll('.gallery-filter').forEach(btn => {
+    const active = btn.dataset.filter === cat;
+    btn.classList.toggle('active-filter', active);
+    btn.classList.toggle('bg-forest', active);
+    btn.classList.toggle('text-white', active);
+    btn.classList.toggle('border-forest', active);
+  });
+  document.querySelectorAll('#gallery-grid .gallery-thumb').forEach(thumb => {
+    if (cat === 'all' || thumb.dataset.cat === cat) {
+      thumb.style.display = '';
+    } else {
+      thumb.style.display = 'none';
+    }
+  });
+}
+
+/* ─────────────────────────────────────────
+   LIGHTBOX
+───────────────────────────────────────── */
+const lbImages = [
+  'https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1743051466.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1743051438.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1743051382.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1738299164.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1738238755.JPG',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1738238744.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1738238725.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1738238698.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1690908498.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1690908483.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1690908403.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1690908391.jpg',
+  'https://inamigosfoundation.org.in/public/storage/gallery/1738054473.jpg',
+  'https://inamigosfoundation.org.in/public/storage/events/1738238109.jpg',
+];
+let lbIdx = 0;
+function openLightbox(i) {
+  lbIdx = i;
+  document.getElementById('lb-img').src = lbImages[lbIdx];
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+function lbNav(dir) {
+  lbIdx = (lbIdx + dir + lbImages.length) % lbImages.length;
+  document.getElementById('lb-img').src = lbImages[lbIdx];
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+});
+
+/* ─────────────────────────────────────────
+   CONTACT FORM
+───────────────────────────────────────── */
+function submitForm() {
+  const fname = document.getElementById('f-fname').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg   = document.getElementById('f-message').value.trim();
+  if (!fname || !email || !msg) {
+    alert('Please fill in Name, Email, and Message.');
+    return;
+  }
+  // Show toast
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+  // Clear form
+  ['f-fname','f-lname','f-email','f-phone','f-interest','f-message'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+/* ─────────────────────────────────────────
+   INIT
+───────────────────────────────────────── */
+navigate('home');
+</script>
+</body>
+</html>
